@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ronne Kent — A living & digital archive</title>
+<meta name="description" content="Ronne Kent — a living & digital archive. Reading, writing, and what I'm focused on this week." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600;1,700;1,800&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    /* Dusty rose + navy palette */
+    --bg-1: #ecdfe5;            /* pale rose */
+    --bg-2: #c9d4e3;            /* dusty blue */
+    --card: rgba(255, 252, 254, 0.55);
+    --card-solid: #fbf6f8;
+    --card-dark: #14213d;       /* deep navy */
+    --ink: #14213d;             /* deep navy */
+    --ink-soft: #26425A;        /* steel blue */
+    --ink-mute: #7a8aa0;        /* muted slate */
+    --line: rgba(20, 33, 61, 0.08);
+    --accent: #C36EB4;          /* magenta-rose */
+    --accent-deep: #9c4e8c;
+    --accent-soft: #E1CBD7;     /* pale rose */
+    --accent-glow: rgba(195, 110, 180, 0.22);
+    --shadow-sm: 0 1px 2px rgba(20, 33, 61, 0.04), 0 2px 8px rgba(20, 33, 61, 0.05);
+    --shadow-md: 0 6px 20px rgba(20, 33, 61, 0.09), 0 2px 6px rgba(20, 33, 61, 0.05);
+    --shadow-lg: 0 30px 80px rgba(20, 33, 61, 0.26), 0 8px 24px rgba(20, 33, 61, 0.14);
+    --radius-sm: 14px;
+    --radius: 22px;
+    --radius-lg: 32px;
+    --radius-xl: 40px;
+    --display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --italic: "Playfair Display", "Iowan Old Style", "Apple Garamond", Georgia, serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background:
+      radial-gradient(1200px 800px at 85% -10%, #d4b8cc 0%, transparent 60%),
+      radial-gradient(900px 700px at -10% 100%, #8AA8CF 0%, transparent 55%),
+      linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    letter-spacing: -0.01em;
+  }
+
+  /* Subtle grain texture overlay */
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.12  0 0 0 0 0.1  0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    z-index: 1;
+  }
+
+  /* ============ NAV ============ */
+  .nav {
+    position: sticky; top: 0; z-index: 30;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 32px;
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    background: rgba(236, 223, 229, 0.62);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--italic);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+  }
+  .brand-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-glow);
+  }
+  .nav-pills { display: flex; gap: 8px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 38px; padding: 0 16px;
+    border-radius: 999px;
+    background: rgba(255, 253, 248, 0.7);
+    border: 1px solid var(--line);
+    font: 500 13px/1 var(--sans);
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    text-decoration: none;
+  }
+  .pill:hover { transform: translateY(-1px); background: #fff; box-shadow: var(--shadow-sm); }
+  .pill.dark { background: var(--card-dark); color: #f3e7ee; border-color: transparent; }
+  .pill.dark:hover { background: #1d2c4a; }
+  .pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+  /* ============ HERO ============ */
+  .hero {
+    position: relative; z-index: 2;
+    padding: 56px 32px 24px;
+    max-width: 1480px; margin: 0 auto;
+  }
+  .hero h1 {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(56px, 11vw, 168px);
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+    text-transform: none;
+  }
+  .hero h1 .italic {
+    font-family: var(--italic);
+    font-style: italic;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+    margin-left: 0.03em;
+  }
+  .hero-sub {
+    margin-top: 20px;
+    display: flex; align-items: center; gap: 14px;
+    flex-wrap: wrap;
+  }
+  .hero-sub .tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(255, 253, 248, 0.7);
+    border: 1px solid var(--line);
+    font: 500 13px/1 var(--sans);
+    color: var(--ink-soft);
+  }
+  .hero-sub .tag b { color: var(--ink); font-weight: 600; }
+
+  /* ============ BENTO GRID ============ */
+  .bento {
+    position: relative; z-index: 2;
+    max-width: 1480px;
+    margin: 28px auto 80px;
+    padding: 0 32px;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: 110px;
+    gap: 18px;
+  }
+
+  .card {
+    position: relative;
+    background: var(--card);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: 22px;
+    overflow: hidden;
+    transition: transform 0.35s cubic-bezier(.2,.7,.2,1), box-shadow 0.35s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .card-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 12px;
+    background: rgba(255, 253, 248, 0.85);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font: 500 11px/1 var(--sans);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .card-label .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+  /* ----- Reading card ----- */
+  .reading { grid-column: span 4; grid-row: span 4; display: flex; flex-direction: column; gap: 18px; }
+  .reading-body { display: grid; grid-template-columns: 1fr 130px; gap: 16px; align-items: end; flex: 1; }
+  .reading-text h3 { font-family: var(--display); font-size: 28px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 800; }
+  .reading-text .author { margin-top: 6px; color: var(--ink-soft); font-size: 14px; }
+  .reading-text .quote {
+    margin-top: 14px;
+    font-family: var(--sans);
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    line-height: 1.5;
+    border-left: 2px solid var(--accent);
+    padding-left: 12px;
+  }
+  .reading-cover {
+    width: 130px; aspect-ratio: 2/3;
+    border-radius: 8px;
+    box-shadow: 0 18px 40px rgba(20, 33, 61, 0.28), 0 4px 10px rgba(20, 33, 61, 0.14);
+    background:
+      linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(0,0,0,0.1) 100%),
+      linear-gradient(180deg, #26425A 0%, #14213d 100%);
+    color: #f3e7ee;
+    padding: 14px 12px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    font-family: var(--display);
+    position: relative;
+    overflow: hidden;
+  }
+  .reading-cover::before {
+    content: ""; position: absolute; left: 8px; top: 8px; bottom: 8px; width: 2px;
+    background: rgba(255,255,255,0.18);
+  }
+  .reading-cover .cover-title { font-family: var(--display); font-size: 15px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; }
+  .reading-cover .cover-author { font-size: 10px; opacity: 0.8; letter-spacing: 0.06em; text-transform: uppercase; font-family: var(--sans); }
+  .reading-progress { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+  .progress-track { flex: 1; height: 4px; background: rgba(20,33,61,0.10); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 42%; background: var(--accent); border-radius: 999px; }
+  .progress-label { font-size: 12px; color: var(--ink-mute); letter-spacing: 0.04em; }
+
+  /* ----- Gallery card ----- */
+  .gallery { grid-column: span 5; grid-row: span 4; padding: 0; }
+  .gallery-stage {
+    position: relative; width: 100%; height: 100%;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .gallery-slide {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    opacity: 0; transition: opacity 1.2s ease;
+  }
+  .gallery-slide.active { opacity: 1; }
+  .gallery-slide::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.55) 100%);
+  }
+  .gallery-caption {
+    position: absolute; left: 20px; right: 20px; bottom: 20px;
+    color: #fff;
+    z-index: 2;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 14px;
+  }
+  .gallery-caption .text {
+    background: rgba(20,33,61,0.58);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-radius: 18px;
+    padding: 12px 16px;
+    max-width: 70%;
+  }
+  .gallery-caption .text small { display: block; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.8; }
+  .gallery-caption .text p { font-family: var(--sans); font-weight: 500; font-size: 15px; line-height: 1.35; margin-top: 4px; letter-spacing: -0.005em; }
+  .gallery-dots {
+    position: absolute; top: 18px; right: 18px;
+    display: flex; gap: 6px; z-index: 3;
+  }
+  .gallery-dot {
+    width: 22px; height: 4px; border-radius: 999px; border: 0;
+    background: rgba(255,255,255,0.5); cursor: pointer; padding: 0;
+    transition: background 0.3s ease, width 0.3s ease;
+  }
+  .gallery-dot.active { background: #fff; width: 32px; }
+  .gallery-label-overlay { position: absolute; top: 18px; left: 18px; z-index: 3; }
+
+  /* ----- Focus card ----- */
+  .focus {
+    grid-column: span 3; grid-row: span 4;
+    background: var(--card-dark);
+    color: #ecdce5;
+    border-color: transparent;
+    display: flex; flex-direction: column;
+    justify-content: space-between;
+  }
+  .focus .card-label { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.12); color: #d3c2cc; }
+  .focus .card-label .dot { background: var(--accent-soft); }
+  .focus h3 {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 40px;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    margin-top: 16px;
+  }
+  .focus h3 em {
+    font-family: var(--italic);
+    font-style: italic;
+    font-weight: 600;
+    color: var(--accent-soft);
+    letter-spacing: -0.01em;
+  }
+  .focus p {
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #b9adb9;
+  }
+  .focus-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; }
+  .focus-week { font-family: var(--sans); font-weight: 600; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #8e8497; }
+  .focus-arrow {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--accent); color: #fff;
+    display: grid; place-items: center;
+  }
+
+  /* ----- Substack card ----- */
+  .substack {
+    grid-column: span 7; grid-row: span 4;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .substack-head { display: flex; align-items: center; justify-content: space-between; }
+  .substack-head h2 {
+    font-family: var(--display); font-size: 32px; font-weight: 800; letter-spacing: -0.03em;
+  }
+  .substack-head h2 em {
+    font-family: var(--italic);
+    font-style: italic;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+    margin-left: 0.04em;
+  }
+  .substack-frame {
+    flex: 1;
+    width: 100%;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--card-solid);
+    box-shadow: inset 0 0 0 1px var(--line);
+    overflow: hidden;
+  }
+  .substack-frame iframe {
+    width: 100%; height: 100%; border: 0; background: transparent;
+    display: block;
+  }
+  .substack-link { align-self: flex-start; }
+
+  /* ----- Contacts book card ----- */
+  .contacts-card {
+    grid-column: span 5; grid-row: span 4;
+    background:
+      radial-gradient(420px 280px at 80% 20%, rgba(195,110,180,0.16) 0%, transparent 60%),
+      var(--card);
+    cursor: pointer;
+    display: flex; flex-direction: column; justify-content: space-between;
+    transition: transform 0.4s cubic-bezier(.2,.7,.2,1), box-shadow 0.4s ease;
+  }
+  .contacts-card:hover { transform: translateY(-4px) rotate(-0.4deg); }
+  .contacts-card .hint {
+    font-family: var(--italic); font-style: italic; font-weight: 500;
+    font-size: 17px; color: var(--ink-soft);
+    margin-top: 10px;
+    letter-spacing: -0.01em;
+  }
+
+  /* ---- Filing folder (closed state, on the card) ---- */
+  .contacts-card .folder-wrap {
+    margin: auto;
+    perspective: 1600px;
+    width: min(78%, 380px);
+    aspect-ratio: 5 / 4;
+    position: relative;
+  }
+  .folder {
+    position: absolute; inset: 0;
+    padding-top: 22px; /* room for the tab */
+    transform-style: preserve-3d;
+    transform: rotateX(8deg) rotateY(-8deg);
+    transition: transform 0.4s ease;
+    filter: drop-shadow(0 24px 30px rgba(20,33,61,0.22));
+  }
+  .contacts-card:hover .folder { transform: rotateX(10deg) rotateY(-12deg) translateY(-3px); }
+
+  .folder-tab {
+    position: absolute;
+    top: 0;
+    left: 16%;
+    width: 38%;
+    height: 28px;
+    background: linear-gradient(180deg, var(--accent) 0%, var(--accent-deep) 100%);
+    border-radius: 8px 12px 0 0;
+    display: grid; place-items: center;
+    color: #fff;
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.22),
+      0 -2px 6px rgba(20,33,61,0.06);
+    z-index: 2;
+  }
+  .folder-tab::after {
+    /* tiny eyelet/punch dot */
+    content: "";
+    position: absolute;
+    left: 10px; top: 50%; transform: translateY(-50%);
+    width: 5px; height: 5px; border-radius: 50%;
+    background: rgba(255,255,255,0.45);
+  }
+  .folder-body {
+    position: absolute; left: 0; right: 0; top: 22px; bottom: 0;
+    border-radius: 4px 10px 10px 10px;
+    background:
+      linear-gradient(165deg, #f6e8ef 0%, #e3cdd8 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(20,33,61,0.06),
+      inset 0 -36px 40px -20px rgba(20,33,61,0.10),
+      inset 0 1px 0 rgba(255,255,255,0.6);
+    overflow: hidden;
+  }
+  .folder-body::before {
+    /* the fold/crease across the top of the folder */
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 14px;
+    background: linear-gradient(180deg, rgba(20,33,61,0.10) 0%, transparent 100%);
+  }
+  .folder-body::after {
+    /* a peeking sheet of paper inside the folder */
+    content: "";
+    position: absolute;
+    left: 12%; right: 8%; top: 18px; bottom: 14%;
+    background: linear-gradient(180deg, #ffffff 0%, #f5edf0 100%);
+    border-radius: 2px;
+    box-shadow:
+      0 1px 0 rgba(20,33,61,0.05),
+      0 6px 14px -8px rgba(20,33,61,0.15);
+    transform: rotate(-1.2deg);
+    z-index: 0;
+  }
+  .folder-stamp {
+    position: absolute; bottom: 14px; left: 18px;
+    font: 700 10px/1 var(--sans);
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--ink-soft);
+    opacity: 0.55;
+    z-index: 1;
+  }
+  .folder-no {
+    position: absolute; bottom: 14px; right: 18px;
+    font-family: var(--italic);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--accent);
+    z-index: 1;
+  }
+
+  /* ============ CONTACTS MODAL (the open book) ============ */
+  .contacts-overlay {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(20,33,61,0.0);
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+    pointer-events: none;
+    transition: background 0.5s ease, backdrop-filter 0.5s ease;
+  }
+  .contacts-overlay.open {
+    background: rgba(20,33,61,0.48);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    pointer-events: auto;
+  }
+  .open-book {
+    position: fixed; left: 50%; top: 50%;
+    transform: translate(-50%, -50%) scale(0.2);
+    width: min(940px, 92vw);
+    aspect-ratio: 16 / 10;
+    z-index: 60;
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.7s cubic-bezier(.2,.85,.2,1), opacity 0.4s ease;
+    padding-top: 30px; /* makes room for the tab */
+  }
+  .open-book.open {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .modal-tab {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translate(-50%, 0);
+    min-width: 220px; height: 34px; padding: 0 22px;
+    background: linear-gradient(180deg, var(--accent) 0%, var(--accent-deep) 100%);
+    border-radius: 12px 16px 0 0;
+    display: grid; place-items: center;
+    color: #fff;
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.22),
+      0 -2px 6px rgba(20,33,61,0.06);
+    z-index: 65;
+  }
+  .open-book-inner {
+    position: relative;
+    width: 100%; height: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    padding: 28px 28px 32px;
+    background:
+      linear-gradient(165deg, #f6e8ef 0%, #e3cdd8 100%);
+    border-radius: 4px 16px 16px 16px;
+    box-shadow:
+      0 60px 120px rgba(20,33,61,0.5),
+      0 20px 40px rgba(20,33,61,0.28),
+      inset 0 0 0 1px rgba(20,33,61,0.06),
+      inset 0 1px 0 rgba(255,255,255,0.55);
+    overflow: hidden;
+  }
+  .open-book-inner::before {
+    /* the fold/crease across the top of the open folder */
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 18px;
+    background: linear-gradient(180deg, rgba(20,33,61,0.12) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .page {
+    position: relative;
+    padding: 32px 32px 38px;
+    background: linear-gradient(180deg, #ffffff 0%, #f6edf1 100%);
+    color: var(--ink);
+    border-radius: 4px;
+    box-shadow:
+      0 1px 0 rgba(20,33,61,0.05),
+      0 14px 30px -18px rgba(20,33,61,0.22);
+  }
+  .page.right {
+    background: linear-gradient(180deg, #fefbfc 0%, #f1e1e9 100%);
+    transform: rotate(0.4deg);
+  }
+  .page.left {
+    transform: rotate(-0.4deg);
+  }
+  .page-header {
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: var(--sans); font-style: italic; font-weight: 400;
+    color: var(--ink-soft);
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    margin-bottom: 28px;
+  }
+  .page-title {
+    font-family: var(--display);
+    font-size: clamp(28px, 3.6vw, 48px);
+    line-height: 0.98;
+    font-weight: 900;
+    letter-spacing: -0.035em;
+  }
+  .page-title em {
+    font-family: var(--italic);
+    font-style: italic;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+    margin-left: 0.04em;
+  }
+  .page-subtitle {
+    margin-top: 10px;
+    font-style: italic;
+    font-family: var(--sans);
+    font-weight: 400;
+    color: var(--ink-soft);
+    font-size: 15px;
+  }
+  .contact-list {
+    margin-top: 32px;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  .contact-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: rgba(255, 250, 253, 0.7);
+    border: 1px solid rgba(20, 33, 61, 0.06);
+    text-decoration: none;
+    color: var(--ink);
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .contact-item:hover { transform: translateX(3px); background: rgba(255, 250, 253, 0.95); }
+  .contact-icon {
+    width: 40px; height: 40px; border-radius: 12px;
+    background: var(--accent); color: #fff;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .contact-item .ci-meta small {
+    display: block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mute);
+  }
+  .contact-item .ci-meta strong {
+    display: block; font-family: var(--sans); font-weight: 600; font-size: 16px; margin-top: 3px; color: var(--ink); letter-spacing: -0.01em;
+  }
+
+  .page-note {
+    font-family: var(--sans); font-weight: 400; color: var(--ink-soft);
+    line-height: 1.55; font-size: 15px; margin-top: 22px;
+  }
+  .signature {
+    font-family: var(--italic); font-style: italic; font-weight: 600;
+    color: var(--accent-deep); margin-top: 28px; font-size: 36px;
+    letter-spacing: -0.02em;
+  }
+  .page-footer {
+    position: absolute; left: 48px; right: 48px; bottom: 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    font: 500 11px/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-mute);
+  }
+
+  .close-book {
+    position: absolute; top: -14px; right: -14px;
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 0; cursor: pointer;
+    background: var(--card-dark);
+    color: #fff;
+    display: grid; place-items: center;
+    box-shadow: var(--shadow-md);
+    z-index: 70;
+    transition: transform 0.2s ease;
+  }
+  .close-book:hover { transform: rotate(90deg); }
+
+  /* ============ FOOTER ============ */
+  footer {
+    position: relative; z-index: 2;
+    max-width: 1480px; margin: 0 auto 40px;
+    padding: 24px 32px;
+    display: flex; justify-content: space-between; align-items: center;
+    color: var(--ink-mute); font-size: 13px;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 1100px) {
+    .reading      { grid-column: span 6; }
+    .gallery      { grid-column: span 6; }
+    .focus        { grid-column: span 6; }
+    .substack     { grid-column: span 6; }
+    .contacts-card{ grid-column: span 12; grid-row: span 5; }
+  }
+  @media (max-width: 720px) {
+    .nav { padding: 16px 18px; }
+    .nav-pills .pill:not(.dark) { display: none; }
+    .hero { padding: 32px 18px 18px; }
+    .bento {
+      padding: 0 18px;
+      grid-template-columns: repeat(6, 1fr);
+      grid-auto-rows: 100px;
+      gap: 14px;
+    }
+    .reading      { grid-column: span 6; grid-row: span 5; }
+    .gallery      { grid-column: span 6; grid-row: span 4; }
+    .focus        { grid-column: span 6; grid-row: span 4; }
+    .substack     { grid-column: span 6; grid-row: span 6; }
+    .contacts-card{ grid-column: span 6; grid-row: span 5; }
+    .reading-body { grid-template-columns: 1fr 100px; }
+    .reading-cover { width: 100px; }
+    .open-book-inner { grid-template-columns: 1fr; gap: 14px; padding: 24px 18px 28px; }
+    .open-book { aspect-ratio: 4 / 5; width: 92vw; padding-top: 26px; }
+    .page { padding: 24px; }
+    .page.left, .page.right { transform: rotate(0); }
+    .modal-tab { font-size: 10px; min-width: 180px; letter-spacing: 0.22em; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="brand">
+    <span class="brand-dot"></span>
+    Ronne Kent
+  </div>
+  <div class="nav-pills">
+    <a class="pill" href="#reading"><span class="dot"></span> Reading</a>
+    <a class="pill" href="#focus">Focus</a>
+    <a class="pill" href="#writing">Writing</a>
+    <a class="pill dark" href="https://goodfriction.substack.com" target="_blank" rel="noopener">
+      Subscribe
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+  </div>
+</nav>
+
+<header class="hero">
+  <h1>Ronne <span class="italic">Kent</span></h1>
+  <div class="hero-sub">
+    <span class="tag"><b>A living &amp; digital archive</b></span>
+    <span class="tag">Week of <b id="weekLabel">—</b></span>
+    <span class="tag">📍 <b>Currently online</b></span>
+  </div>
+</header>
+
+<main class="bento">
+
+  <!-- READING -->
+  <section class="card reading" id="reading">
+    <span class="card-label"><span class="dot"></span> Currently reading</span>
+    <div class="reading-body">
+      <div class="reading-text">
+        <h3>The Order of Time</h3>
+        <div class="author">Carlo Rovelli</div>
+        <p class="quote">"We are time. We are this space, this clearing opened by the traces of memory inside the connections between our neurons."</p>
+        <div class="reading-progress">
+          <span class="progress-label">P. 92 / 220</span>
+          <div class="progress-track"><div class="progress-fill"></div></div>
+        </div>
+      </div>
+      <!-- Book cover (CSS-styled placeholder, easy to swap for <img>) -->
+      <div class="reading-cover" aria-label="Book cover">
+        <div class="cover-author">Carlo Rovelli</div>
+        <div class="cover-title">The<br/>Order<br/>of Time</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="card gallery">
+    <div class="gallery-stage" id="galleryStage" aria-roledescription="carousel">
+      <div class="gallery-label-overlay">
+        <span class="card-label" style="background: rgba(255,255,255,0.85);"><span class="dot"></span> Gallery</span>
+      </div>
+      <!-- Slides populated by JS for caption pairing; falls back to these if JS fails -->
+    </div>
+  </section>
+
+  <!-- FOCUS -->
+  <section class="card focus" id="focus">
+    <span class="card-label">Focus of the week</span>
+    <h3>Build <em>slower.</em><br/>Notice <em>more.</em></h3>
+    <p>Letting one idea breathe for seven days instead of chasing five at once. Long walks. Re-reading old notebooks. A single essay all the way through.</p>
+    <div class="focus-meta">
+      <span class="focus-week" id="focusWeek">Wk 21 · 2026</span>
+      <span class="focus-arrow">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </span>
+    </div>
+  </section>
+
+  <!-- SUBSTACK -->
+  <section class="card substack" id="writing">
+    <div class="substack-head">
+      <h2>From <em>Good Friction</em></h2>
+      <a class="pill dark" href="https://goodfriction.substack.com" target="_blank" rel="noopener">
+        Open on Substack
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
+    <div class="substack-frame">
+      <iframe
+        src="https://goodfriction.substack.com/embed"
+        title="Good Friction on Substack"
+        loading="lazy"
+        sandbox="allow-scripts allow-same-origin allow-popups">
+      </iframe>
+    </div>
+  </section>
+
+  <!-- CONTACTS FOLDER -->
+  <section class="card contacts-card" id="contactsCard" role="button" tabindex="0" aria-label="Open contacts folder">
+    <div>
+      <span class="card-label"><span class="dot"></span> Filing</span>
+      <p class="hint">A manila folder. Click to pull it out.</p>
+    </div>
+    <div class="folder-wrap">
+      <div class="folder">
+        <div class="folder-tab">Contacts</div>
+        <div class="folder-body">
+          <span class="folder-stamp">R · K · MMXXVI</span>
+          <span class="folder-no">№ I</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>© <span id="year">2026</span> Ronne Kent · A living &amp; digital archive</span>
+  <a class="pill" href="https://goodfriction.substack.com" target="_blank" rel="noopener">goodfriction.substack.com</a>
+</footer>
+
+<!-- ============ CONTACTS MODAL (the book opens here) ============ -->
+<div class="contacts-overlay" id="contactsOverlay"></div>
+<div class="open-book" id="openBook" role="dialog" aria-modal="true" aria-labelledby="openBookTitle">
+  <div class="modal-tab">Contacts</div>
+  <button class="close-book" id="closeBook" aria-label="Close contacts folder">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <div class="open-book-inner">
+    <!-- LEFT PAGE -->
+    <div class="page left">
+      <div class="page-header">
+        <span>Ronne Kent</span>
+        <span>i.</span>
+      </div>
+      <div class="page-title" id="openBookTitle">How to <em>find me</em></div>
+      <div class="page-subtitle">Letters answered. Calls returned. Coffee accepted.</div>
+
+      <div class="contact-list">
+        <a class="contact-item" href="mailto:ronne.kent@gmail.com">
+          <span class="contact-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          </span>
+          <span class="ci-meta">
+            <small>Email</small>
+            <strong>ronne.kent@gmail.com</strong>
+          </span>
+        </a>
+        <a class="contact-item" href="https://www.linkedin.com/in/ronne-kent/" target="_blank" rel="noopener">
+          <span class="contact-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3v9zM6.5 8.25A1.75 1.75 0 1 1 8.25 6.5 1.75 1.75 0 0 1 6.5 8.25zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0 0 13 14.19a.66.66 0 0 0 0 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 0 1 2.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
+          </span>
+          <span class="ci-meta">
+            <small>LinkedIn</small>
+            <strong>linkedin.com/in/ronne-kent</strong>
+          </span>
+        </a>
+        <a class="contact-item" href="https://goodfriction.substack.com" target="_blank" rel="noopener">
+          <span class="contact-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v3H4zm0 5h16v11l-8-4-8 4z"/></svg>
+          </span>
+          <span class="ci-meta">
+            <small>Writing</small>
+            <strong>Good Friction · Substack</strong>
+          </span>
+        </a>
+      </div>
+
+      <div class="page-footer">
+        <span>File 01</span>
+        <span>01 / 02</span>
+      </div>
+    </div>
+
+    <!-- RIGHT PAGE -->
+    <div class="page right">
+      <div class="page-header">
+        <span>—</span>
+        <span>ii.</span>
+      </div>
+      <div class="page-title">A short <em>note.</em></div>
+      <p class="page-note">
+        Thanks for opening the book. I'm slow to reply but I do reply — usually
+        on Sundays, with coffee, after the inbox has settled.
+      </p>
+      <p class="page-note">
+        For the fastest answer, send a short paragraph and tell me what you want
+        to do next. Vague pitches go to the bottom of the stack; specific ones
+        get a real response.
+      </p>
+      <div class="signature">— Ronne</div>
+      <div class="page-footer">
+        <span>Filed MMXXVI</span>
+        <span>02 / 02</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ---------- Week + year labels ----------
+  (function () {
+    const now = new Date();
+    document.getElementById('year').textContent = now.getFullYear();
+    const start = new Date(now.getFullYear(), 0, 1);
+    const week = Math.ceil((((now - start) / 86400000) + start.getDay() + 1) / 7);
+    const weekStr = "Wk " + String(week).padStart(2, '0') + " · " + now.getFullYear();
+    document.getElementById('weekLabel').textContent = weekStr;
+    document.getElementById('focusWeek').textContent = weekStr;
+  })();
+
+  // ---------- Gallery carousel ----------
+  (function () {
+    const slides = [
+      {
+        img: "https://images.unsplash.com/photo-1499377193864-82682aefed04?auto=format&fit=crop&w=1600&q=80",
+        kicker: "May · Lisbon",
+        caption: "Morning light on Rua da Bica — the tram was 4 minutes late and nobody seemed to mind."
+      },
+      {
+        img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80",
+        kicker: "April · Tuscany",
+        caption: "Olive groves at the end of a long walk. Notebook full, phone dead, very content."
+      },
+      {
+        img: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=80",
+        kicker: "March · Dolomites",
+        caption: "A small chalet near Cortina. Read three essays in one sitting for the first time in years."
+      },
+      {
+        img: "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1600&q=80",
+        kicker: "February · Banff",
+        caption: "Cold enough that the lake looked like glass. Stayed too long, fingers regretted it."
+      }
+    ];
+
+    const stage = document.getElementById('galleryStage');
+    const dotsWrap = document.createElement('div');
+    dotsWrap.className = 'gallery-dots';
+
+    slides.forEach((s, i) => {
+      const el = document.createElement('div');
+      el.className = 'gallery-slide' + (i === 0 ? ' active' : '');
+      el.style.backgroundImage = `url("${s.img}")`;
+      const cap = document.createElement('div');
+      cap.className = 'gallery-caption';
+      cap.innerHTML = `
+        <div class="text">
+          <small>${s.kicker}</small>
+          <p>${s.caption}</p>
+        </div>`;
+      el.appendChild(cap);
+      stage.appendChild(el);
+
+      const dot = document.createElement('button');
+      dot.className = 'gallery-dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', `Show slide ${i + 1}`);
+      dot.addEventListener('click', () => go(i));
+      dotsWrap.appendChild(dot);
+    });
+    stage.appendChild(dotsWrap);
+
+    let idx = 0;
+    let timer = null;
+    const slidesEls = stage.querySelectorAll('.gallery-slide');
+    const dotsEls = dotsWrap.querySelectorAll('.gallery-dot');
+
+    function go(n) {
+      slidesEls[idx].classList.remove('active');
+      dotsEls[idx].classList.remove('active');
+      idx = (n + slides.length) % slides.length;
+      slidesEls[idx].classList.add('active');
+      dotsEls[idx].classList.add('active');
+    }
+    function start() { stop(); timer = setInterval(() => go(idx + 1), 5000); }
+    function stop() { if (timer) clearInterval(timer); timer = null; }
+    stage.addEventListener('mouseenter', stop);
+    stage.addEventListener('mouseleave', start);
+    start();
+  })();
+
+  // ---------- Contacts book open / close ----------
+  (function () {
+    const card = document.getElementById('contactsCard');
+    const overlay = document.getElementById('contactsOverlay');
+    const book = document.getElementById('openBook');
+    const close = document.getElementById('closeBook');
+
+    function open() {
+      overlay.classList.add('open');
+      book.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function shut() {
+      overlay.classList.remove('open');
+      book.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    card.addEventListener('click', open);
+    card.addEventListener('keypress', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }});
+    close.addEventListener('click', shut);
+    overlay.addEventListener('click', shut);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); });
+  })();
+</script>
+
+</body>
+</html>
