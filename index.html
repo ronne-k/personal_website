@@ -179,44 +179,56 @@
   .card-label .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
   /* ----- Reading card ----- */
-  .reading { grid-column: span 4; grid-row: span 4; display: flex; flex-direction: column; gap: 18px; }
-  .reading-body { display: grid; grid-template-columns: 1fr 130px; gap: 16px; align-items: end; flex: 1; }
-  .reading-text h3 { font-family: var(--display); font-size: 28px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 800; }
-  .reading-text .author { margin-top: 6px; color: var(--ink-soft); font-size: 14px; }
-  .reading-text .quote {
-    margin-top: 14px;
-    font-family: var(--sans);
-    font-style: italic;
-    color: var(--ink-soft);
-    font-size: 14px;
+  .reading { grid-column: span 4; grid-row: span 5; display: flex; flex-direction: column; gap: 16px; }
+  .reading-body { display: grid; grid-template-columns: 116px 1fr; gap: 18px; align-items: start; }
+  .reading-text { min-width: 0; }
+  .reading-text h3 { font-family: var(--display); font-size: 24px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 800; }
+  .reading-text .author { margin-top: 5px; color: var(--ink-soft); font-size: 13px; }
+  .reading-text .blurb {
+    margin-top: 12px;
+    font-size: 13px;
     line-height: 1.5;
-    border-left: 2px solid var(--accent);
-    padding-left: 12px;
+    color: var(--ink-soft);
   }
-  .reading-cover {
-    width: 130px; aspect-ratio: 2/3;
+  /* Cover image (with styled fallback if the file isn't present yet) */
+  .reading-cover-wrap {
+    width: 116px; aspect-ratio: 2/3;
     border-radius: 8px;
-    box-shadow: 0 18px 40px rgba(20, 33, 61, 0.28), 0 4px 10px rgba(20, 33, 61, 0.14);
-    background:
-      linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(0,0,0,0.1) 100%),
-      linear-gradient(180deg, #26425A 0%, #14213d 100%);
-    color: #f3e7ee;
-    padding: 14px 12px;
-    display: flex; flex-direction: column; justify-content: space-between;
-    font-family: var(--display);
-    position: relative;
     overflow: hidden;
+    box-shadow: 0 18px 40px rgba(20, 33, 61, 0.28), 0 4px 10px rgba(20, 33, 61, 0.14);
+    background: linear-gradient(180deg, #26425A 0%, #14213d 100%);
+    position: relative;
+    flex-shrink: 0;
   }
-  .reading-cover::before {
-    content: ""; position: absolute; left: 8px; top: 8px; bottom: 8px; width: 2px;
-    background: rgba(255,255,255,0.18);
+  .reading-cover-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .reading-cover-fallback {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 12px 11px;
+    color: #f3e7ee;
+    font-family: var(--display);
   }
-  .reading-cover .cover-title { font-family: var(--display); font-size: 15px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; }
-  .reading-cover .cover-author { font-size: 10px; opacity: 0.8; letter-spacing: 0.06em; text-transform: uppercase; font-family: var(--sans); }
-  .reading-progress { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
-  .progress-track { flex: 1; height: 4px; background: rgba(20,33,61,0.10); border-radius: 999px; overflow: hidden; }
-  .progress-fill { height: 100%; width: 42%; background: var(--accent); border-radius: 999px; }
-  .progress-label { font-size: 12px; color: var(--ink-mute); letter-spacing: 0.04em; }
+  .reading-cover-fallback .fb-title { font-size: 13px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; }
+  .reading-cover-fallback .fb-author { font-size: 9px; opacity: 0.8; letter-spacing: 0.06em; text-transform: uppercase; font-family: var(--sans); }
+  /* Up-next docket */
+  .reading-docket { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
+  .reading-docket .docket-label {
+    font-family: var(--sans); font-weight: 600; font-size: 11px;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-mute);
+  }
+  .reading-docket .docket-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+  .reading-docket .docket-item {
+    display: inline-flex; align-items: center;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255, 252, 254, 0.7);
+    border: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--ink);
+  }
+  .reading-docket .docket-item em {
+    font-family: var(--italic); font-style: italic; font-weight: 600;
+  }
 
   /* ----- Gallery card ----- */
   .gallery { grid-column: span 7; grid-row: span 4; padding: 0; }
@@ -264,7 +276,7 @@
 
   /* ----- Focus card ----- */
   .focus {
-    grid-column: span 3; grid-row: span 4;
+    grid-column: span 3; grid-row: span 5;
     background: var(--card-dark);
     color: #ecdce5;
     border-color: transparent;
@@ -304,7 +316,7 @@
 
   /* ----- Substack card ----- */
   .substack {
-    grid-column: span 5; grid-row: span 4;
+    grid-column: span 5; grid-row: span 5;
     display: flex; flex-direction: column; gap: 16px;
   }
   .substack-head { display: flex; align-items: center; justify-content: space-between; }
@@ -694,15 +706,15 @@
       grid-auto-rows: 100px;
       gap: 14px;
     }
-    .reading      { grid-column: span 6; grid-row: span 5; }
+    .reading      { grid-column: span 6; grid-row: span 6; }
     .gallery      { grid-column: span 6; grid-row: span 4; }
     .focus        { grid-column: span 6; grid-row: span 4; }
     .substack     { grid-column: span 6; grid-row: span 6; }
     .contacts-card{ grid-column: span 6; grid-row: span 5; }
     .github       { grid-column: span 6; grid-row: span 11; }
     .gh-grid      { grid-template-columns: 1fr; }
-    .reading-body { grid-template-columns: 1fr 100px; }
-    .reading-cover { width: 100px; }
+    .reading-body { grid-template-columns: 104px 1fr; }
+    .reading-cover-wrap { width: 104px; }
     .open-book-inner { grid-template-columns: 1fr; gap: 14px; padding: 24px 18px 28px; }
     .open-book { aspect-ratio: 4 / 5; width: 92vw; padding-top: 26px; }
     .page { padding: 24px; }
@@ -745,19 +757,29 @@
   <section class="card reading" id="reading">
     <span class="card-label"><span class="dot"></span> Currently reading</span>
     <div class="reading-body">
-      <div class="reading-text">
-        <h3>The Order of Time</h3>
-        <div class="author">Carlo Rovelli</div>
-        <p class="quote">"We are time. We are this space, this clearing opened by the traces of memory inside the connections between our neurons."</p>
-        <div class="reading-progress">
-          <span class="progress-label">P. 92 / 220</span>
-          <div class="progress-track"><div class="progress-fill"></div></div>
+      <!-- Cover: drop the image at assets/the-sentence-is-death.jpg. The fallback shows until then. -->
+      <div class="reading-cover-wrap">
+        <img class="reading-cover-img"
+             src="assets/the-sentence-is-death.jpg"
+             alt="The Sentence is Death by Anthony Horowitz"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="reading-cover-fallback" style="display:none;" aria-hidden="true">
+          <div class="fb-author">Anthony Horowitz</div>
+          <div class="fb-title">The<br/>Sentence<br/>is Death</div>
         </div>
       </div>
-      <!-- Book cover (CSS-styled placeholder, easy to swap for <img>) -->
-      <div class="reading-cover" aria-label="Book cover">
-        <div class="cover-author">Carlo Rovelli</div>
-        <div class="cover-title">The<br/>Order<br/>of Time</div>
+      <div class="reading-text">
+        <h3>The Sentence is Death</h3>
+        <div class="author">Anthony Horowitz</div>
+        <p class="blurb">Been working my way very slowly through this series. As a lover of Sherlock Holmes, think of this as another take on the famous series. It's fun because of how obviously close to Sherlock Holmes &amp; Watson the characters are but appealing to the modern audience. However, the magic of original Sherlock Holmes (or the fantastic BBC show) cannot be truly replicated.</p>
+      </div>
+    </div>
+    <div class="reading-docket">
+      <span class="docket-label">Also on the docket</span>
+      <div class="docket-list">
+        <span class="docket-item"><em>The Artist's Way</em></span>
+        <span class="docket-item"><em>Hail Mary</em></span>
+        <span class="docket-item"><em>How to Win Friends &amp; Influence People</em></span>
       </div>
     </div>
   </section>
