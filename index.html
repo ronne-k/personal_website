@@ -219,7 +219,7 @@
   .progress-label { font-size: 12px; color: var(--ink-mute); letter-spacing: 0.04em; }
 
   /* ----- Gallery card ----- */
-  .gallery { grid-column: span 5; grid-row: span 4; padding: 0; }
+  .gallery { grid-column: span 7; grid-row: span 4; padding: 0; }
   .gallery-stage {
     position: relative; width: 100%; height: 100%;
     border-radius: var(--radius-lg);
@@ -304,7 +304,7 @@
 
   /* ----- Substack card ----- */
   .substack {
-    grid-column: span 7; grid-row: span 4;
+    grid-column: span 5; grid-row: span 4;
     display: flex; flex-direction: column; gap: 16px;
   }
   .substack-head { display: flex; align-items: center; justify-content: space-between; }
@@ -415,19 +415,6 @@
     position: absolute;
     top: 0; left: 0; right: 0; height: 14px;
     background: linear-gradient(180deg, rgba(20,33,61,0.10) 0%, transparent 100%);
-  }
-  .folder-body::after {
-    /* a peeking sheet of paper inside the folder */
-    content: "";
-    position: absolute;
-    left: 12%; right: 8%; top: 18px; bottom: 14%;
-    background: linear-gradient(180deg, #ffffff 0%, #f5edf0 100%);
-    border-radius: 2px;
-    box-shadow:
-      0 1px 0 rgba(20,33,61,0.05),
-      0 6px 14px -8px rgba(20,33,61,0.15);
-    transform: rotate(-1.2deg);
-    z-index: 0;
   }
   .folder-stamp {
     position: absolute; bottom: 14px; left: 18px;
@@ -716,29 +703,6 @@
     </div>
   </section>
 
-  <!-- GALLERY -->
-  <section class="card gallery">
-    <div class="gallery-stage" id="galleryStage" aria-roledescription="carousel">
-      <div class="gallery-label-overlay">
-        <span class="card-label" style="background: rgba(255,255,255,0.85);"><span class="dot"></span> Gallery</span>
-      </div>
-      <!-- Slides populated by JS for caption pairing; falls back to these if JS fails -->
-    </div>
-  </section>
-
-  <!-- FOCUS -->
-  <section class="card focus" id="focus">
-    <span class="card-label">Focus of the week</span>
-    <h3>Build <em>slower.</em><br/>Notice <em>more.</em></h3>
-    <p>Letting one idea breathe for seven days instead of chasing five at once. Long walks. Re-reading old notebooks. A single essay all the way through.</p>
-    <div class="focus-meta">
-      <span class="focus-week" id="focusWeek">Wk 21 · 2026</span>
-      <span class="focus-arrow">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-      </span>
-    </div>
-  </section>
-
   <!-- SUBSTACK -->
   <section class="card substack" id="writing">
     <div class="substack-head">
@@ -755,6 +719,29 @@
         loading="lazy"
         sandbox="allow-scripts allow-same-origin allow-popups">
       </iframe>
+    </div>
+  </section>
+
+  <!-- FOCUS -->
+  <section class="card focus" id="focus">
+    <span class="card-label">Focus of the week</span>
+    <h3>Build <em>slower.</em><br/>Notice <em>more.</em></h3>
+    <p>Letting one idea breathe for seven days instead of chasing five at once. Long walks. Re-reading old notebooks. A single essay all the way through.</p>
+    <div class="focus-meta">
+      <span class="focus-week" id="focusWeek">Wk 21 · 2026</span>
+      <span class="focus-arrow">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </span>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="card gallery">
+    <div class="gallery-stage" id="galleryStage" aria-roledescription="carousel">
+      <div class="gallery-label-overlay">
+        <span class="card-label" style="background: rgba(255,255,255,0.85);"><span class="dot"></span> Gallery</span>
+      </div>
+      <!-- Slides populated by JS for caption pairing; falls back to these if JS fails -->
     </div>
   </section>
 
